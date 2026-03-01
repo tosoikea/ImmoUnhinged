@@ -1,0 +1,78 @@
+# ============================================================
+#  ImmoUnhinged Backend – C# / .NET .gitignore
+# ============================================================
+
+# ── Build results ─────────────────────────────────────────────
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# ── NuGet ─────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+
+# ── Visual Studio ─────────────────────────────────────────────
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+# ── Rider / JetBrains ────────────────────────────────────────
+.idea/
+*.sln.iml
+
+# ── MSBuild ───────────────────────────────────────────────────
+*.log
+[Dd]ebugPublic/
+[Rr]eleasePublic/
+
+# ── .NET tool settings ───────────────────────────────────────
+.dotnet/
+launchSettings.json
+!**/Properties/launchSettings.json
+
+# ── Test results ──────────────────────────────────────────────
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResult.xml
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# ── Code coverage (Coverlet, etc.) ──────────────────────────
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# ── User secrets ─────────────────────────────────────────────
+# (stored outside the repo by default, but just in case)
+secrets.json
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# ── Publish / deploy output ──────────────────────────────────
+publish/
+out/
+
+# ── dotnet tools manifest lock ───────────────────────────────
+# (Some teams commit this; exclude by default)
+# .config/dotnet-tools.json
+appsettings.Development.json

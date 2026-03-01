@@ -1,0 +1,28 @@
+meta {
+  name: Scrape Empty URL
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/scraping/search
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "searchUrl": ""
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.title: eq Scraping Failed
+}
+
+docs {
+  Negative test: sends an empty URL.
+
+  **Expected:** 422 ProblemDetails with "must not be empty" validation error.
+}

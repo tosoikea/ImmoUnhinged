@@ -1,0 +1,29 @@
+meta {
+  name: Scrape Kensington Bochum
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/scraping/search
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "searchUrl": "https://kensington-international.com/de/de/bochum/suche"
+  }
+}
+
+assert {
+  res.status: in [200, 422]
+}
+
+docs {
+  Scrapes property listings from Kensington International's Bochum search page.
+
+  **Expected outcomes:**
+  - 200: Properties successfully scraped and returned
+  - 422: Site blocked the request (expected for PoC without proxy)
+}

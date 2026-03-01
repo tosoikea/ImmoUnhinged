@@ -1,0 +1,28 @@
+meta {
+  name: Scrape Unknown Portal
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/scraping/search
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "searchUrl": "https://unknown-portal.com/search"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.title: eq Scraping Failed
+}
+
+docs {
+  Negative test: sends a URL that no adapter can handle.
+
+  **Expected:** 422 ProblemDetails with "No scraping adapter found" message.
+}
